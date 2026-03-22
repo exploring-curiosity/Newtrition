@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-surface: #FAF8F5;
+  --color-card: #FFFFFF;
+  --color-border: #E8E4DF;
+  --color-border-light: #F0ECE8;
+  --color-primary: #1C1917;
+  --color-secondary: #78716C;
+  --color-tertiary: #A8A29E;
+  --color-accent: #C2410C;
+  --color-accent-light: #FFF7ED;
+  --color-accent-muted: #EA580C;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: var(--font-body, 'DM Sans'), system-ui, -apple-system, sans-serif;
+
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: #FDBA7440;
+}

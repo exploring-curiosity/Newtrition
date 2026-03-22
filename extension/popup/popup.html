@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <img class="popup-logo-img" src="../logo.png" alt="">
+      <span class="popup-logo">Newtrition</span>
+      <span class="popup-version">v1.0</span>
+    </div>
+    <div class="popup-toggle-row">
+      <span class="popup-label">Active</span>
+      <label class="popup-switch">
+        <input type="checkbox" id="toggle" checked />
+        <span class="popup-slider"></span>
+      </label>
+    </div>
+    <div class="popup-stat">
+      <span class="popup-stat-num" id="counter">0</span>
+      <span class="popup-stat-label">claims checked</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

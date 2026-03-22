@@ -1,0 +1,390 @@
+/* Newtrition — Inline verdict cards for Reddit
+   Distinct background to stand out from Reddit content.
+   Logo inverts in dark mode. Works on posts and comments.
+*/
+
+/* ----------------------------------------------------------------
+   Loading state on element being analyzed
+   ---------------------------------------------------------------- */
+.newtrition-analyzing {
+  outline: 2px solid #7c3aed !important;
+  outline-offset: -2px;
+  border-radius: 4px;
+  transition: outline-color 0.3s ease;
+}
+
+.newtrition-checked {
+  outline: none !important;
+}
+
+/* ----------------------------------------------------------------
+   Card base — distinct background, stands out from Reddit
+   ---------------------------------------------------------------- */
+.newtrition-card {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 6px 0 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(124, 58, 237, 0.25);
+  border-left: 4px solid #d1d5db;
+  background: #fefce8;
+  color: #1a1a1b;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dark mode — detect via Reddit's body class, color-scheme, or data attr */
+@media (prefers-color-scheme: dark) {
+  .newtrition-card {
+    background: #1e1729;
+    color: #e0dce6;
+    border-color: rgba(124, 58, 237, 0.35);
+  }
+}
+html[style*="color-scheme: dark"] .newtrition-card,
+.theme-dark .newtrition-card,
+[data-theme="dark"] .newtrition-card,
+body.v2 .newtrition-card {
+  background: #1e1729;
+  color: #e0dce6;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+/* Comment cards are slightly more compact */
+.newtrition-card-comment {
+  margin: 4px 0 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+/* ----------------------------------------------------------------
+   Fade in
+   ---------------------------------------------------------------- */
+.newtrition-fade-in {
+  animation: ntFadeIn 0.3s ease-out;
+}
+
+@keyframes ntFadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------------------------------------------
+   Header — logo image + brand name + verdict badges
+   ---------------------------------------------------------------- */
+.newtrition-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+
+.newtrition-brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.newtrition-logo-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Invert logo in dark mode */
+@media (prefers-color-scheme: dark) {
+  .newtrition-logo-img { filter: invert(1); }
+}
+html[style*="color-scheme: dark"] .newtrition-logo-img,
+.theme-dark .newtrition-logo-img,
+[data-theme="dark"] .newtrition-logo-img,
+body.v2 .newtrition-logo-img {
+  filter: invert(1);
+}
+
+.newtrition-brand-name {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #7c3aed;
+  opacity: 0.85;
+}
+
+.newtrition-badges {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.newtrition-verdict-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  padding: 3px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+.newtrition-evidence-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.newtrition-status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7c3aed;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.12);
+  white-space: nowrap;
+}
+
+.newtrition-error-pill {
+  color: #787c7e;
+  background: rgba(0,0,0,0.06);
+}
+
+/* ----------------------------------------------------------------
+   Summary — hero text
+   ---------------------------------------------------------------- */
+.newtrition-summary {
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* ----------------------------------------------------------------
+   Meter bar — confidence visual
+   ---------------------------------------------------------------- */
+.newtrition-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+
+.newtrition-meter-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .newtrition-meter-track { background: rgba(255,255,255,0.1); }
+}
+html[style*="color-scheme: dark"] .newtrition-meter-track,
+.theme-dark .newtrition-meter-track,
+[data-theme="dark"] .newtrition-meter-track,
+body.v2 .newtrition-meter-track {
+  background: rgba(255,255,255,0.1);
+}
+
+.newtrition-meter-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease-out;
+}
+
+.newtrition-meter-label {
+  font-weight: 600;
+  white-space: nowrap;
+  color: #787c7e;
+}
+
+/* ----------------------------------------------------------------
+   Quick facts — For / Against grid
+   ---------------------------------------------------------------- */
+.newtrition-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.newtrition-fact {
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  .newtrition-fact { background: rgba(255,255,255,0.06); }
+}
+html[style*="color-scheme: dark"] .newtrition-fact,
+.theme-dark .newtrition-fact,
+[data-theme="dark"] .newtrition-fact,
+body.v2 .newtrition-fact {
+  background: rgba(255,255,255,0.06);
+}
+
+.newtrition-fact-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.newtrition-fact-for .newtrition-fact-label { color: #16a34a; }
+.newtrition-fact-against .newtrition-fact-label { color: #dc2626; }
+
+.newtrition-fact-text {
+  color: inherit;
+}
+
+/* ----------------------------------------------------------------
+   Takeaway
+   ---------------------------------------------------------------- */
+.newtrition-takeaway {
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(124, 58, 237, 0.08);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+/* ----------------------------------------------------------------
+   Sources — collapsed
+   ---------------------------------------------------------------- */
+.newtrition-sources-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #7c3aed;
+  cursor: pointer;
+  padding: 4px 0 0;
+  user-select: none;
+  opacity: 0.8;
+}
+
+.newtrition-sources-toggle:hover {
+  opacity: 1;
+}
+
+.newtrition-chevron {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 4px solid currentColor;
+  transition: transform 0.2s ease;
+}
+
+.newtrition-sources-list {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.newtrition-sources-open .newtrition-chevron {
+  transform: rotate(180deg);
+}
+
+.newtrition-sources-open .newtrition-sources-list {
+  max-height: 400px;
+}
+
+.newtrition-source-link {
+  display: block;
+  padding: 4px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.newtrition-source-link + .newtrition-source-link {
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .newtrition-source-link + .newtrition-source-link { border-top-color: rgba(255,255,255,0.08); }
+}
+html[style*="color-scheme: dark"] .newtrition-source-link + .newtrition-source-link,
+.theme-dark .newtrition-source-link + .newtrition-source-link,
+[data-theme="dark"] .newtrition-source-link + .newtrition-source-link,
+body.v2 .newtrition-source-link + .newtrition-source-link {
+  border-top-color: rgba(255,255,255,0.08);
+}
+
+.newtrition-source-link:hover .newtrition-source-title {
+  text-decoration: underline;
+}
+
+.newtrition-source-title {
+  display: block;
+  font-size: 11px;
+  color: #6d28d9;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-color-scheme: dark) {
+  .newtrition-source-title { color: #b197fc; }
+}
+html[style*="color-scheme: dark"] .newtrition-source-title,
+.theme-dark .newtrition-source-title,
+[data-theme="dark"] .newtrition-source-title,
+body.v2 .newtrition-source-title {
+  color: #b197fc;
+}
+
+.newtrition-source-meta {
+  display: block;
+  font-size: 10px;
+  color: #787c7e;
+}
+
+/* ----------------------------------------------------------------
+   Shimmer loading
+   ---------------------------------------------------------------- */
+.newtrition-shimmer-bar {
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, rgba(124,58,237,0.06) 25%, rgba(124,58,237,0.15) 50%, rgba(124,58,237,0.06) 75%);
+  background-size: 200% 100%;
+  animation: ntShimmer 1.5s infinite;
+}
+
+@keyframes ntShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ----------------------------------------------------------------
+   Error card
+   ---------------------------------------------------------------- */
+.newtrition-error {
+  opacity: 0.5;
+  border-left-color: #d1d5db;
+}
