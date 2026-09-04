@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class VerdictType(str, Enum):
@@ -29,7 +29,7 @@ class ConfidenceLevel(str, Enum):
 
 
 class AnalyzeRequest(BaseModel):
-    post_text: str
+    post_text: str = Field(..., max_length=5000)
     post_id: str
     subreddit: str
 
